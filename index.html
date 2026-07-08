@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Wish For Her</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+  }
+  h1 {
+    color: #e91e63;
+    margin-bottom: 15px;
+  }
+  input {
+    width: 80%;
+    padding: 12px;
+    border: 2px solid #e91e63;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 15px;
+  }
+  button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #c2185b;
+  }
+  #wishBox {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #333;
+    display: none;
+  }
+  .heart { color: red; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>💌 let me Wish you from Adnan khan side</h1>
+  <input type="text" id="nameInput" placeholder="Enter your name plz...">
+  <br>
+  <button onclick="showWish()">Wish</button>
+  
+  <div id="wishBox"></div>
+</div>
+
+<script>
+function showWish() {
+  let name = document.getElementById('nameInput').value.trim();
+  let wishBox = document.getElementById('wishBox');
+  
+  if(name === "") {
+    alert("Please enter her name first 😊");
+    return;
+  }
+  
+  let wishes = [
+    `Dear ${name}, you are as beautiful as a sunrise and as precious as a smile. Have a wonderful day! <span class="heart">❤️</span>`,
+    `${name}, your presence makes the world brighter. May all your dreams come true! <span class="heart">✨</span>`,
+    `To ${name}: You deserve all the love, happiness and respect in this world. Stay blessed always! <span class="heart">🌸</span>`,
+    `${name}, you are special. You are loved. You are enough. Never forget that. <span class="heart">💖</span>`
+  ];
+  
+  // pick random wish
+  let randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+  wishBox.innerHTML = randomWish;
+  wishBox.style.display = "block";
+}
+</script>
+
+</body>
+</html>
